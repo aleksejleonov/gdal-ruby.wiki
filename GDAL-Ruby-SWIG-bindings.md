@@ -19,6 +19,8 @@ swig -Wall -I../include -I../include/ruby -I../include/ruby/docs -I../.. -c++ -r
 
 ## Renaming GetDriver & GetDriverByName
 
+__This actions required only when you need to use `gdal` and `ogr` methods in same code.__
+
 There is old issue with names when `require` `gdal-ruby/gdal` and `gdal-ruby/ogr` same time: https://github.com/zhm/gdal-ruby/issues/2.
 
 Workaround — rename OGR `GetDriverByName` and `GetDriver` (in ogr.i from gdal source gdal/swig/include) to `OGR_GetDriverByName` and `OGR_GetDriver`. After that rebuild wrappers with SWIG, and get functions `ogr_get_driver_by_name` and `ogr_get_driver` for Ruby.
